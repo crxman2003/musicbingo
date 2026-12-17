@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Music Bingo - Bottom Ticker</title>
+    <title>Music Bingo Jumbotron - Full Text View</title>
     <style>
         * {
             box-sizing: border-box;
@@ -11,237 +11,230 @@
             padding: 0;
         }
         body { 
-            background: transparent; 
+            background: #141916; 
             color: #f4f6f0; 
-            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; 
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; 
             width: 100vw;
             height: 100vh;
             overflow: hidden; 
+            display: flex;
+            align-items: center;
+            justify-content: center;
             position: relative;
         }
-
-        /* Fullscreen button (hides automatically once in fullscreen) */
+        
         .fs-button {
             position: absolute;
-            top: 15px;
-            right: 15px;
-            background: rgba(45, 90, 39, 0.85);
+            top: 20px;
+            right: 10vw;
+            background: #2d5a27;
             border: 2px solid #3d7a35;
             color: #fdfefb;
-            padding: 8px 16px;
-            border-radius: 6px;
-            font-size: 0.9em;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 1.1em;
             font-weight: 700;
             cursor: pointer;
             text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            transition: all 0.2s ease;
             z-index: 9999;
-            transition: opacity 0.3s;
         }
-        .fs-button:hover { background: #3d7a35; }
-        :fullscreen .fs-button { display: none; }
-
-        /* Bottom Ticker Bar */
-        #ticker-bar {
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            width: 100vw;
-            height: 130px;
-            background: #141916;
-            border-top: 5px solid #2d5a27;
-            display: flex;
-            align-items: center;
-            box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.7);
-            z-index: 1000;
+        .fs-button:hover {
+            background: #3d7a35;
+            transform: scale(1.03);
         }
 
-        /* Left Locked Spotlight: Last Song Played */
-        .last-played-box {
-            background: #1b261f;
-            border-right: 4px solid #2d5a27;
-            height: 100%;
-            padding: 0 25px;
+        #board {
+            width: 80vw;
+            height: 85vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between; 
+        }
+
+        /* 🌲 ROW 1: THE TOP SLOT WIDESCREEN HIGHLIGHT CARD */
+        .featured-song {
+            background: #1b261f; 
+            border: 6px solid #2d5a27; 
+            border-radius: 24px;
+            padding: 30px;
             display: flex;
             align-items: center;
-            flex-shrink: 0;
-            max-width: 45vw;
-            z-index: 10;
-            box-shadow: 10px 0 20px rgba(0,0,0,0.5);
+            box-shadow: 0 15px 45px rgba(45, 90, 39, 0.25);
+            height: 42vh; 
+            width: 100%;
         }
-        .last-played-box img {
-            width: 90px;
-            height: 90px;
-            border-radius: 10px;
-            margin-right: 18px;
-            border: 2px solid #3d7a35;
-            object-fit: cover;
+        .featured-song img {
+            height: 100%; 
+            aspect-ratio: 1 / 1; 
+            border-radius: 16px;
+            margin-right: 40px;
+            background: #111;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.5);
             flex-shrink: 0;
+            border: 3px solid #3d7a35;
         }
-        .last-played-info {
+        .featured-details {
             display: flex;
             flex-direction: column;
             justify-content: center;
             overflow: hidden;
         }
-        .last-played-label {
-            color: #5da953;
-            font-size: 0.85em;
-            font-weight: 900;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            margin-bottom: 4px;
-        }
-        .last-played-title {
-            font-size: 1.55em;
+        .featured-label {
+            color: #5da953; 
+            font-size: 1.5vw; 
             font-weight: 800;
-            color: #fdfefb;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .featured-label::before { content: "🌲"; } 
+        
+        /* ✅ FIXED: Main title now cleanly wraps up to 3 lines if needed */
+        .featured-title {
+            font-size: 3.2vw; /* Slightly smaller base font size to accommodate wrap */
+            font-weight: 900;
+            line-height: 1.2;
+            color: #fdfefb; 
+            text-shadow: 0 4px 15px rgba(0,0,0,0.4);
+            word-wrap: break-word;
+            overflow-wrap: break-word;
         }
 
-        /* Right Scrolling Marquee: Previous 4 Songs */
-        .marquee-wrapper {
-            flex-grow: 1;
+        h2 { 
+            color: #8c968e; 
+            font-size: 1.4vw;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            border-bottom: 4px solid #232d26; 
+            padding-bottom: 8px; 
+            margin: 15px 0;
+            width: 100%;
+        }
+
+        /* 🪵 ROW 2: THE 4-COLUMN SYNCED HORIZONTAL FOOTPRINT */
+        .history-list {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr); 
+            gap: 20px;
+            height: 33vh; 
+            width: 100%;
+        }
+        
+        .song-card { 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center;
+            justify-content: flex-start; /* Aligns content from the top down */
+            background: #221c16; 
+            padding: 15px; 
+            border-radius: 20px; 
+            border: 3px solid #362d24; 
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+            text-align: center;
+            overflow: hidden;
             height: 100%;
+        }
+        .song-card img { 
+            height: 50%; /* Reduced image footprint slightly to give text block more space */
+            aspect-ratio: 1 / 1;
+            border-radius: 10px; 
+            margin-bottom: 10px; 
+            background: #111; 
+            flex-shrink: 0;
+            border: 2px solid #4a3e31;
+        }
+        
+        /* ✅ FIXED: Small history cards now dynamically wrap text and scale small enough to fit */
+        .song-title { 
+            font-size: 1.1vw; /* Brought text size down slightly for distance panel scaling */
+            font-weight: 700; 
+            color: #e6dfd5; 
+            width: 100%;
+            line-height: 1.3;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+            display: -webkit-box;
+            -webkit-line-clamp: 3; /* Safety valve: caps extremely long track strings at 3 clean rows */
+            -webkit-box-orient: vertical;
             overflow: hidden;
-            display: flex;
-            align-items: center;
-            background: #221c16;
-            position: relative;
         }
-        .marquee-track {
-            display: flex;
-            align-items: center;
-            white-space: nowrap;
-            animation: scrollTicker 28s linear infinite;
-            padding-left: 100%;
-        }
-        .marquee-track:hover {
-            animation-play-state: paused;
-        }
-
-        @keyframes scrollTicker {
-            0%   { transform: translateX(0); }
-            100% { transform: translateX(-100%); }
-        }
-
-        .ticker-item {
-            display: inline-flex;
-            align-items: center;
-            margin-right: 60px;
-        }
-        .ticker-badge {
-            background: #362d24;
-            color: #d4a373;
-            padding: 5px 12px;
-            border-radius: 6px;
-            font-size: 0.9em;
+        .badge { 
+            background: #362d24; 
+            color: #d4a373; 
+            padding: 4px 12px; 
+            border-radius: 6px; 
+            font-size: 0.8vw; 
             font-weight: 800;
             text-transform: uppercase;
             letter-spacing: 1px;
-            margin-right: 14px;
-            border: 1px solid #4a3e31;
-        }
-        .ticker-item img {
-            width: 65px;
-            height: 65px;
-            border-radius: 8px;
-            margin-right: 14px;
-            border: 1px solid #4a3e31;
-            object-fit: cover;
-        }
-        .ticker-title {
-            font-size: 1.45em;
-            font-weight: 700;
-            color: #e6dfd5;
-        }
-        .ticker-divider {
-            color: #5da953;
-            font-size: 1.5em;
-            margin-left: 60px;
+            margin-bottom: 5px;
         }
     </style>
 </head>
 <body>
 
-    <button class="fs-button" onclick="toggleFullscreen()">🖥️ Fullscreen</button>
+    <button class="fs-button" onclick="toggleFullscreen()">🖥️ Fullscreen Mode</button>
 
-    <div id="ticker-bar">
-        <div class="last-played-box">
-            <div class="last-played-info">
-                <span class="last-played-label">🌲 Music Bingo</span>
-                <div class="last-played-title">Connecting to camp board...</div>
-            </div>
-        </div>
-    </div>
+    <div id="board">Loading widescreen horizontal panels...</div>
 
     <script>
-        const firebaseUrl = "https://musicbingo-2564a-default-rtdb.firebaseio.com/history.json";
-        let lastDataSignature = "";
+        const dbUrl = "https://musicbingo-2564a-default-rtdb.firebaseio.com/history.json";
 
         function toggleFullscreen() {
-            if (!document.fullscreenElement) document.documentElement.requestFullscreen();
-            else document.exitFullscreen();
-        }
-
-        function drawTicker(data) {
-            if (!data || data.length === 0) return;
-
-            // Prevent animation reset unless the song list actually changed
-            const currentSignature = JSON.stringify(data);
-            if (currentSignature === lastDataSignature) return;
-            lastDataSignature = currentSignature;
-
-            let htmlOutput = "";
-
-            // 1. Left Pinned Card: Last Song Played (Index 0)
-            const lastSong = data[0];
-            if (lastSong && lastSong.title) {
-                htmlOutput += `
-                    <div class="last-played-box">
-                        <img src="${lastSong.image || 'https://placehold.co🌲'}" alt="Cover">
-                        <div class="last-played-info">
-                            <span class="last-played-label">🌲 Last Song Played</span>
-                            <div class="last-played-title">${lastSong.title}</div>
-                        </div>
-                    </div>
-                `;
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen()
+                    .catch(err => alert(`Error entering fullscreen: ${err.message}`));
+            } else {
+                document.exitFullscreen();
             }
-
-            // 2. Right Scrolling Marquee: Previous 4 Tracks (Indices 1 to 4)
-            let scrollingItems = "";
-            for (let i = 1; i < data.length; i++) {
-                const song = data[i];
-                if (!song || !song.title) continue;
-                scrollingItems += `
-                    <div class="ticker-item">
-                        <span class="ticker-badge">Track ${i + 1}</span>
-                        <img src="${song.image || 'https://placehold.co🪵'}" alt="Cover">
-                        <span class="ticker-title">${song.title}</span>
-                        <span class="ticker-divider">🌲</span>
-                    </div>
-                `;
-            }
-
-            if (scrollingItems !== "") {
-                htmlOutput += `
-                    <div class="marquee-wrapper">
-                        <div class="marquee-track">
-                            ${scrollingItems}
-                        </div>
-                    </div>
-                `;
-            }
-
-            document.getElementById("ticker-bar").innerHTML = htmlOutput;
         }
 
         function fetchUpdates() {
-            fetch(firebaseUrl)
+            fetch(dbUrl)
                 .then(res => res.json())
-                .then(data => drawTicker(data))
-                .catch(err => console.error("Firebase fetch error:", err));
+                .then(data => {
+                    if (!data || data.length === 0) return;
+                    
+                    let htmlOutput = "";
+                    
+                    const standardSong = data[0];
+                    if (standardSong && standardSong.title) {
+                        htmlOutput += `
+                            <div class="featured-song">
+                                <img src="${standardSong.image || 'https://placehold.co🌲'}" alt="Cover">
+                                <div class="featured-details">
+                                    <span class="featured-label">Last Song Played</span>
+                                    <div class="featured-title">${standardSong.title}</div>
+                                </div>
+                            </div>
+                        `;
+                    }
+                    
+                    htmlOutput += `<h2>Previously Played Tracks</h2>`;
+                    htmlOutput += `<div class="history-list">`;
+                    for (let i = 1; i < data.length; i++) {
+                        const song = data[i];
+                        if (!song || !song.title) continue;
+                        htmlOutput += `
+                            <div class="song-card">
+                                <span class="badge">Track ${i + 1}</span>
+                                <img src="${song.image || 'https://placehold.co🪵'}" alt="Cover">
+                                <div class="song-title">${song.title}</div>
+                            </div>
+                        `;
+                    }
+                    htmlOutput += `</div>`;
+                    
+                    document.getElementById("board").innerHTML = htmlOutput;
+                })
+                .catch(err => console.error("Database tracking breakdown:", err));
         }
 
         setInterval(fetchUpdates, 3000);
